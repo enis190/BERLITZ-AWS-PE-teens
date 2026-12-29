@@ -1,132 +1,174 @@
-.seccion_curso{
-    background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/kidsteens-curso-bg.png");
-    padding: 70px 0;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-
-    img{
-        width: 100%;
-        display: block;
-        height: auto;
-    }
-    .side{
-        padding-top: 20px;
-    }
-
-    .side_bottom{
-        margin-top: -320px;
-    }
-
-    h3{
-        font-family: 'IBMPlexSans-Regular';  
-        color: #ffffff;
-        font-size: 40px;
-        line-height: 40px;
-        margin-bottom: 50px;
-        text-align: center;
-
-        span{
-            font-family: 'IBMPlexSans-BoldItalic';  
-        }
-    }
-
-    .left_side{
-        .logo_curso{
-            max-width: 290px;
-            margin: 0 auto 25px;
-        }
-    }
-
-    .subtitulo{
-        font-family: 'IBMPlexSans-Bold'; 
-        color: #ffffff;
-        font-size: 24px;
-        line-height: 24px;
-        margin-bottom: 50px;
-        text-align: center;
-    }
-
-    .cursos_profesor_en_vivo{
-        width: 250px;
-        margin: 0 auto 50px;
-    }
-
-    .btn_iniciar{
-        width: 239px;
-        margin: 0 auto 50px;
-    }
-
-    .texto{
-        color: #ffffff;
-        font-size: 24px;
-        margin-bottom: 30px;
-        font-family: 'IBMPlexSans-Regular';  
-
-        span{
-            font-family: 'IBMPlexSans-Bold';  
-        }
-    }
-
-
-    .lista_items{
-        width: 100%;    
-        border-radius: 28px;
-        margin-bottom: 15px;
-
-        article{
-            border-bottom: 1px solid rgba(#7618BE, 0.5);
-            padding: 15px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            justify-content: space-between;
-            background-color: #fff;
-            border-radius: 14px;
-            margin-bottom: 20px;
-
-            .texto{
-                font-size: 17px;
-                line-height: 19px;
-                color: #00287A;
-                font-family: 'IBMPlexSans-Regular'; 
-                max-width: 275px;
-                text-align: left;
-
-                span{
-                    font-size: 19px;
-                    font-family: 'IBMPlexSans-Bold';
-                }
-            }
-
-            img{
-                width: 130px;
-            }
-
-            
-        }
-
-        article.bottom_article{
-            border-bottom: 0;
-        }
-    }
+/* Medidas a escala con --u (ancho de diseno: 862), igual que .seccion_conversa */
+.seccion_curso {
+  --u: calc(100vw / 862);
+  background-color: #8E55FC;
+  padding: calc(34 * var(--u)) 0 calc(31 * var(--u));
+  color: #ffffff;
+  font-family: 'IBMPlexSans-Regular';
+}
+.seccion_curso img {
+  display: block;
+  height: auto;
+}
+.seccion_curso .contenido {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: calc(766 * var(--u));
+  margin: 0 auto;
+}
+.seccion_curso .lado_logo {
+  flex: none;
+  width: calc(190 * var(--u));
+  padding-top: calc(6 * var(--u));
+}
+.seccion_curso .lado_logo .logo {
+  width: 100%;
+}
+.seccion_curso .lado_logo .en_vivo {
+  width: calc(139 * var(--u));
+  margin: calc(20 * var(--u)) auto 0;
+}
+.seccion_curso .en_vivo_mobile {
+  display: none;
+}
+.seccion_curso .lado_info {
+  width: calc(522 * var(--u));
+}
+.seccion_curso h2 {
+  margin: 0 0 calc(12 * var(--u));
+  color: #ffffff;
+  font-family: 'IBMPlexSans-Bold';
+  font-size: calc(15 * var(--u));
+  line-height: calc(22 * var(--u));
+}
+.seccion_curso .tarjetas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u));
+}
+.seccion_curso .tarjetas article {
+  display: flex;
+  gap: calc(11 * var(--u));
+  min-height: calc(98 * var(--u));
+  padding: calc(9 * var(--u)) calc(6 * var(--u)) calc(9 * var(--u)) calc(9 * var(--u));
+  background-color: #ffffff;
+  border-radius: calc(8 * var(--u));
+}
+.seccion_curso .tarjetas img {
+  flex: none;
+  width: calc(80 * var(--u));
+  height: calc(80 * var(--u));
+}
+.seccion_curso .tarjetas p {
+  margin: 0;
+  padding-top: calc(3 * var(--u));
+  color: #00287A;
+  font-family: 'IBMPlexSans-Regular';
+  font-size: calc(11.4 * var(--u));
+  letter-spacing: -0.01em;
+  line-height: calc(14.7 * var(--u));
+}
+.seccion_curso .tarjetas p span {
+  font-family: 'IBMPlexSans-Bold';
+}
+.seccion_curso .cierre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: calc(20 * var(--u));
+}
+.seccion_curso .cierre p {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'IBMPlexSans-Regular';
+  font-size: calc(15 * var(--u));
+  line-height: calc(18 * var(--u));
+}
+.seccion_curso .cierre p span {
+  display: block;
+  font-family: 'IBMPlexSans-Bold';
+  font-size: calc(58 * var(--u));
+  line-height: calc(48 * var(--u));
+}
+.seccion_curso .cierre .cta {
+  flex: none;
+  width: calc(176 * var(--u));
+  margin-right: calc(20 * var(--u));
+}
+.seccion_curso .cierre .cta img {
+  width: 100%;
 }
 
-@media (max-width:990px){
-    .seccion_curso{
-        .lista_items{
-            margin-bottom: 35px;
-        }
-        
-        .side_bottom{
-            margin-top: 0;
-        }
-    }
+@media (min-width: 1400px) {
+  .seccion_curso {
+    --u: 1.628px;
+  }
 }
 
+@media (max-width: 991px) {
+  .seccion_curso {
+    --u: 1.25px;
+    padding: 40px 20px;
+  }
+  .seccion_curso .contenido {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+  }
+  .seccion_curso .lado_info {
+    width: 100%;
+    margin-top: 30px;
+  }
+  .seccion_curso h2 {
+    font-size: 24px;
+    line-height: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}
 
+/* En movil el logo ya viene dentro de la imagen de cabecera */
+@media (max-width: 768px) {
+  .seccion_curso {
+    background: #743CFF url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kidsteens-13-16-curso-bg-mob.png") center top / 100% auto no-repeat;
+    padding-top: 60vw;
+  }
+  .seccion_curso .lado_logo {
+    width: 100%;
+    padding-top: 0;
+  }
+  .seccion_curso .lado_logo .logo,
+  .seccion_curso .lado_logo .en_vivo {
+    display: none;
+  }
+  .seccion_curso .en_vivo_mobile {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+}
 
-
+@media (max-width: 620px) {
+  .seccion_curso .tarjetas {
+    grid-template-columns: 1fr;
+  }
+  .seccion_curso .tarjetas p {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .seccion_curso .cierre {
+    flex-direction: column;
+    margin-top: 30px;
+    text-align: center;
+  }
+  .seccion_curso .cierre .cta {
+    width: 250px;
+    margin: 28px 0 0;
+  }
+}
 
 .marquesina {
   
@@ -204,75 +246,8 @@
   }
 }
 
-@media (max-width:1000px){
-    .seccion_curso {
-        padding-bottom: 30px;
-        .texto {
-            text-align: center;
-        }  
-    }
-}
-
 @media (max-width:768px){
 
-    .seccion_curso{
-        background-image: url('https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kidsteens-13-16-curso-bg-mob.png');
-        background-repeat: no-repeat;
-        background-position: center top;
-        padding-top: 390px;
-        overflow: hidden;
-        background-size: contain;
-        background-color: #743CFF;
-
-        .side{
-            padding-top: 90px;
-        }
-
-        h3{
-            font-size: 40px;
-            line-height: 40px;
-            margin-bottom: 30px;
-        }
-
-        .subtitulo{
-            font-family: 'IBMPlexSans-Regular';  
-            font-size: 24px;
-        }
-        .lista_items {
-            article {
-                img{
-                    max-width: 130px;
-                }
-
-                .texto {
-                    font-size: 14px;
-                    span{
-                        font-size: 17px;
-                    }
-                }
-
-            }
-            article.bottom_article{
-                border-bottom: 1px solid rgba(#7618BE, 0.5);
-            }
-
-            article.bottom_article.last_article{
-                border-bottom: 0;
-            }
-        }
-
-        .left_side{
-
-            .cursos_profesor_en_vivo{
-                max-width: 350px;
-                width: 100%;
-                margin-bottom: 30px;
-            }
-        }
-
-
-        
-    }
     .marquesina{
         background-color: #A227E0;
         padding-top: 15px;
@@ -291,19 +266,5 @@
         &__track {
             animation: scroll 50s linear infinite;
         }
-    }
-}
-
-@media (max-width:620px){
-    .seccion_curso{
-        padding-top: 270px;
-    }
-}
-
-
-
-@media (max-width:420px){
-    .seccion_curso{
-        padding-top: 230px;
     }
 }
