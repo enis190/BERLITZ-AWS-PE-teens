@@ -3768,4 +3768,698 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
   }
 }
 
+/* ----- Formulario lateral: columna fija a la derecha (desktop) -----
+   Mismo patron que PE-kids/grupales/privados, con el fondo original de esta landing */
+@media (min-width: 1200px) {
+  :root {
+    --form-lateral-w: 400px;
+  }
+
+  body {
+    padding-right: var(--form-lateral-w);
+  }
+
+  .seccion_formulario {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--form-lateral-w);
+    height: 100vh;
+    padding: 20px 25px;
+    display: flex;
+    overflow-y: auto;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .seccion_formulario > .container-fluid {
+    margin: auto;
+  }
+
+  .seccion_formulario .container-fluid,
+  .seccion_formulario .container-lg {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: none;
+  }
+
+  .seccion_formulario .row {
+    margin: 0;
+  }
+
+  .seccion_formulario .row > .col-md-5 {
+    display: none !important;
+  }
+
+  .seccion_formulario .contenedor_caja_form {
+    width: 100%;
+    padding: 0;
+  }
+
+  .seccion_formulario .caja {
+    width: 100%;
+    padding: 28px 25px;
+    border-radius: 36px;
+  }
+
+  .seccion_formulario .caja .txt {
+    display: block !important;
+  }
+
+  .seccion_formulario .caja .txt::before,
+  .seccion_formulario .caja .txt .completa_2 {
+    display: none;
+  }
+
+  .seccion_formulario .caja .txt p.completa {
+    margin-bottom: 8px;
+    font-family: 'IBMPlexSans-Regular';
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .seccion_formulario .caja .txt .tarjeta img {
+    width: 200px;
+    margin-left: -15px;
+  }
+
+  .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
+    width: 100% !important;
+    float: none !important;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input {
+    margin-right: 0 !important;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input input,
+  .seccion_formulario .c-hs-form .hs-form-field .input select,
+  .seccion_formulario .c-hs-form .hs-form-field .input textarea {
+    padding: 8px 15px;
+    border: 1px solid #D0D5DD;
+  }
+
+  .seccion_formulario .c-hs-form .hs_pe_tyc_1,
+  .seccion_formulario .c-hs-form .hs_pe_tyc_2 {
+    width: 100%;
+  }
+
+  .seccion_formulario .c-hs-form .hs-submit {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 15px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-submit .hs-button {
+    position: relative;
+    margin-top: 0;
+  }
+
+  /* El resto de la pagina se acomoda al ancho que queda */
+  .seccion_menu_desktop.menu_estatico {
+    width: auto;
+    right: var(--form-lateral-w);
+  }
+
+  .c-subir {
+    right: calc(var(--form-lateral-w) + 25px);
+  }
+
+  /* Solo llevaba al formulario, que aqui siempre esta a la vista */
+  .btn-fixed-call {
+    display: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --form-lateral-w: 470px;
+  }
+}
+
+/* Las secciones a escala (--u) usan el ancho que deja libre el formulario */
+@media (min-width: 1200px) {
+  .seccion_conversa,
+  .seccion_testimonio,
+  .seccion_curso {
+    --u: calc((100vw - var(--form-lateral-w)) / 871);
+  }
+}
+
+@media (min-width: 1890px) {
+  .seccion_conversa,
+  .seccion_testimonio,
+  .seccion_curso {
+    --u: 1.628px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .seccion_testimonio .texto p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .seccion_menu_desktop ul {
+    gap: 8px;
+  }
+
+  .seccion_menu_desktop ul li {
+    margin-right: 0;
+    white-space: nowrap;
+  }
+
+  .seccion_curso {
+    --u: 1.25px;
+    padding: 40px 20px;
+  }
+
+  .seccion_curso .contenido {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .seccion_curso .lado_info {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .seccion_curso h2 {
+    font-size: 24px;
+    line-height: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}
+
+/* Laptops con poca altura: formulario compacto para que se vea el boton */
+@media (min-width: 1200px) and (max-height: 820px) {
+  .seccion_formulario {
+    padding: 10px 25px;
+  }
+
+  .seccion_formulario .caja {
+    padding: 16px 22px;
+    border-radius: 28px;
+  }
+
+  .seccion_formulario .caja .txt p.completa {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+  }
+
+  .seccion_formulario .caja .txt .tarjeta img {
+    width: 150px;
+    margin-left: -11px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field {
+    margin-bottom: 4px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field label {
+    margin-bottom: 3px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input input,
+  .seccion_formulario .c-hs-form .hs-form-field .input select {
+    padding: 4px 12px;
+  }
+
+  .seccion_formulario .c-hs-form ul.inputs-list {
+    margin-bottom: 4px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-submit {
+    padding-top: 4px;
+  }
+}
+
+/* ===== Animaciones de entrada (mismas clases que grupales/privados) =====
+   assets/js/animacion.js agrega .is_visible */
+.reveal {
+  opacity: 0;
+  transition: opacity .6s ease, transform .6s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is_visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal_up_1 { transform: translate3d(0, -120px, 0); transition-delay: 0s; }
+.reveal_up_2 { transform: translate3d(0, -120px, 0); transition-delay: 0.3s; }
+.reveal_up_3 { transform: translate3d(0, -120px, 0); transition-delay: 0.6s; }
+.reveal_up_4 { transform: translate3d(0, -120px, 0); transition-delay: 0.9s; }
+.reveal_up_5 { transform: translate3d(0, -120px, 0); transition-delay: 1.2s; }
+.reveal_up_6 { transform: translate3d(0, -120px, 0); transition-delay: 1.5s; }
+.reveal_down_1 { transform: translate3d(0, 120px, 0); transition-delay: 0s; }
+.reveal_down_2 { transform: translate3d(0, 120px, 0); transition-delay: 0.3s; }
+.reveal_down_3 { transform: translate3d(0, 120px, 0); transition-delay: 0.6s; }
+.reveal_down_4 { transform: translate3d(0, 120px, 0); transition-delay: 0.9s; }
+.reveal_down_5 { transform: translate3d(0, 120px, 0); transition-delay: 1.2s; }
+.reveal_down_6 { transform: translate3d(0, 120px, 0); transition-delay: 1.5s; }
+.reveal_left_1 { transform: translate3d(-120px, 0, 0); transition-delay: 0s; }
+.reveal_left_2 { transform: translate3d(-120px, 0, 0); transition-delay: 0.3s; }
+.reveal_left_3 { transform: translate3d(-120px, 0, 0); transition-delay: 0.6s; }
+.reveal_left_4 { transform: translate3d(-120px, 0, 0); transition-delay: 0.9s; }
+.reveal_left_5 { transform: translate3d(-120px, 0, 0); transition-delay: 1.2s; }
+.reveal_left_6 { transform: translate3d(-120px, 0, 0); transition-delay: 1.5s; }
+.reveal_right_1 { transform: translate3d(120px, 0, 0); transition-delay: 0s; }
+.reveal_right_2 { transform: translate3d(120px, 0, 0); transition-delay: 0.3s; }
+.reveal_right_3 { transform: translate3d(120px, 0, 0); transition-delay: 0.6s; }
+.reveal_right_4 { transform: translate3d(120px, 0, 0); transition-delay: 0.9s; }
+.reveal_right_5 { transform: translate3d(120px, 0, 0); transition-delay: 1.2s; }
+.reveal_right_6 { transform: translate3d(120px, 0, 0); transition-delay: 1.5s; }
+.reveal_scale_1 { transform: scale(.1); transition-delay: 0s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+.reveal_scale_2 { transform: scale(.1); transition-delay: .5s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+.reveal_scale_3 { transform: scale(.1); transition-delay: 1s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+.reveal_scale_4 { transform: scale(.1); transition-delay: 1.3s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+
+/* El reveal lateral no debe crear scroll horizontal */
+.seccion_formulario,
+.seccion_testimonio,
+.seccion_como_logramos,
+.seccion_curso,
+.seccion_metodo,
+.tyc,
+.footer,
+.footer2 {
+  overflow-x: clip;
+}
+
+/* Linea inclinada: conserva su giro durante y despues de la entrada */
+.seccion_conversa .titular .entorno.reveal {
+  transform: translate3d(120px, 0, 0) rotate(-3.5deg);
+}
+
+.seccion_conversa .titular .entorno.reveal.is_visible {
+  transform: rotate(-3.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .seccion_conversa .titular .entorno.reveal {
+    transform: rotate(-3.5deg);
+  }
+}
+
+/* ===== Banner principal maquetado (misma base que PE-kids) =====
+   Medidas en cqw (1cqw = 1% del ancho del banner): escala igual en
+   cualquier ancho, tambien con el formulario lateral */
+.banner_teens {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+}
+
+.banner_teens__lienzo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2816 / 1440;
+  overflow: hidden;
+  color: #000F9F;
+  background: #47E1B3 url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/HEAD%20(9)-2.png") center / cover no-repeat;
+}
+
+.banner_teens p,
+.banner_teens h1 {
+  margin: 0;
+  color: inherit;
+}
+
+.banner_teens b {
+  font-family: 'IBMPlexSans-Bold';
+  font-weight: normal;
+}
+
+.banner_teens i {
+  font-family: 'IBMPlexSans-BoldItalic';
+  font-style: normal;
+}
+
+.banner_teens__globo {
+  display: none;
+}
+
+/* Misma curva azul del fondo, repetida para que pase por delante de la mochila */
+.banner_teens__azul {
+  position: absolute;
+  left: 78.28%;
+  top: 49.27%;
+  width: 61.84%;
+  height: 137.58%;
+  border-radius: 50%;
+  background-color: #004FEF;
+  z-index: 2;
+}
+
+.banner_teens__enlace {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.banner_teens__berlitz,
+.banner_teens__kyt,
+.banner_teens__slogan,
+.banner_teens__personas,
+.banner_teens__texto,
+.banner_teens__metodo,
+.banner_teens__global,
+.banner_teens__edad,
+.banner_teens__boton {
+  position: absolute;
+  height: auto;
+}
+
+.banner_teens__berlitz {
+  left: 11%;
+  top: 7.1%;
+  width: 10.76%;
+}
+
+.banner_teens__kyt {
+  left: 77.1%;
+  top: 6.3%;
+  width: 13.96%;
+}
+
+.banner_teens__slogan {
+  left: 9.84%;
+  top: 17.9%;
+  width: 27.63%;
+  line-height: 0;
+  z-index: 2;
+}
+
+.banner_teens__slogan img {
+  width: 100%;
+  height: auto;
+}
+
+.banner_teens__personas {
+  left: 31.7%;
+  bottom: 0;
+  width: 54.97%;
+  z-index: 1;
+}
+
+.banner_teens__texto {
+  left: 19.9%;
+  top: 49.4%;
+  font-family: 'IBMPlexSans-MediumItalic';
+  font-size: 2.42cqw;
+  line-height: 2.33cqw;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.banner_teens__ingles {
+  position: relative;
+  display: inline-block;
+  margin: .3em 0 0 .02em;
+  padding: .28em .24em .36em;
+  border-radius: .3em .3em 0 .3em;
+  background-color: #004FEF;
+  color: #ffffff;
+  font-family: 'IBMPlexSans-BoldItalic';
+  font-size: 1em;
+  line-height: .85;
+  box-shadow: 0 0 0 .2em rgba(222, 250, 241, .95);
+}
+
+.banner_teens__conel {
+  display: block;
+  margin: .28em 0 0 1.67em;
+  font-family: 'IBMPlexSans-MediumItalic';
+}
+
+.banner_teens__metodo,
+.banner_teens__global {
+  font-family: 'IBMPlexSans-Bold';
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.banner_teens__metodo span,
+.banner_teens__global span {
+  display: block;
+  border-radius: 2em;
+  font-family: inherit;
+}
+
+.banner_teens__metodo {
+  left: 16.4%;
+  top: 73.2%;
+  font-size: 2.85cqw;
+  line-height: 3.8cqw;
+}
+
+.banner_teens__metodo span {
+  padding: 0 .5em;
+  background-color: #ffffff;
+  transform: rotate(-3.5deg);
+}
+
+.banner_teens__global {
+  left: 21.2%;
+  top: 81.8%;
+  font-size: 2.85cqw;
+  line-height: 3.35cqw;
+}
+
+.banner_teens__global span {
+  padding: 0 .48em;
+  background-color: #A94DF8;
+  color: #ffffff;
+}
+
+.banner_teens__edad {
+  left: 74.1%;
+  top: 41.2%;
+  width: 19.45%;
+  height: 24.1%;
+  z-index: 2;
+}
+
+.banner_teens__edad span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #FCD709;
+  font-family: 'IBMPlexSans-BoldItalic';
+  font-size: 2.6cqw;
+  line-height: 2.4cqw;
+}
+
+.banner_teens__edad b {
+  font-size: 5.7cqw;
+  line-height: 4.7cqw;
+}
+
+.banner_teens__edad small {
+  font-size: .5em;
+  line-height: 0;
+}
+
+/* El boton es una sola imagen (500x87): se usa en dos partes para que la
+   flecha se mueva aparte */
+.banner_teens__boton {
+  left: 61.9%;
+  top: 83%;
+  width: 27.8%;
+  aspect-ratio: 500 / 87;
+  z-index: 6;
+}
+
+.banner_teens__boton span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-image: url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%20655.png");
+  background-repeat: no-repeat;
+}
+
+.banner_teens__boton_txt {
+  left: 0;
+  width: 81.4%;
+  background-size: 122.85% 100%;
+  background-position: left center;
+}
+
+.banner_teens__boton_flecha {
+  right: 0;
+  width: 17.8%;
+  background-size: 561.8% 100%;
+  background-position: right center;
+}
+
+/* Con el formulario al costado el boton sobra */
+@media (min-width: 1200px) {
+  .banner_teens__boton {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Espacio de la barra azul con el logo y el menu */
+  .banner_teens {
+    padding-top: 87px;
+  }
+
+  .banner_teens__lienzo {
+    aspect-ratio: 880 / 1522;
+    background: #40E0B0 radial-gradient(110% 75% at 12% 18%, #B3F3E0 0%, #B0F2DE 38%, #7CE9CA 72%, #40E0B0 100%);
+  }
+
+  .banner_teens__globo {
+    position: absolute;
+    display: block;
+  }
+
+  .banner_teens__azul {
+    left: -22.7%;
+    top: 86.6%;
+    width: 136%;
+    height: 26%;
+    z-index: 0;
+  }
+
+  .banner_teens__globo {
+    left: 47.5%;
+    top: 61.6%;
+    width: 15.9%;
+    height: auto;
+  }
+
+  /* El logo ya esta en la barra azul */
+  .banner_teens__berlitz {
+    display: none;
+  }
+
+  .banner_teens__kyt {
+    left: 68%;
+    top: 1%;
+    width: 30%;
+  }
+
+  .banner_teens__slogan {
+    left: 6.9%;
+    top: 15.5%;
+    width: 59.6%;
+  }
+
+  .banner_teens__personas {
+    left: -5.5%;
+    bottom: -1.7%;
+    width: 114.8%;
+    max-width: none;
+  }
+
+  .banner_teens__texto {
+    left: 35%;
+    top: 33.7%;
+    font-size: 4.42cqw;
+    line-height: 4.32cqw;
+  }
+
+  .banner_teens__conel {
+    margin-left: 1.4em;
+  }
+
+  .banner_teens__metodo {
+    left: 27.5%;
+    top: 47.3%;
+    font-size: 5.2cqw;
+    line-height: 7cqw;
+  }
+
+  .banner_teens__global {
+    left: 36.2%;
+    top: 51.9%;
+    font-size: 5.2cqw;
+    line-height: 6.1cqw;
+  }
+
+  .banner_teens__edad {
+    left: 10.3%;
+    top: 80%;
+    width: 24.3%;
+    height: 8.9%;
+  }
+
+  .banner_teens__edad span {
+    font-size: 3.4cqw;
+    line-height: 3.1cqw;
+  }
+
+  .banner_teens__edad b {
+    font-size: 7.4cqw;
+    line-height: 6cqw;
+  }
+
+  .banner_teens__boton {
+    left: 14.4%;
+    top: 89.6%;
+    width: 75.7%;
+  }
+}
+
+/* ----- Movimiento continuo, despues de la entrada ----- */
+@keyframes bt_pulso {
+  0%, 100% { box-shadow: 0 0 0 .2em rgba(222, 250, 241, .95); }
+  50% { box-shadow: 0 0 0 .32em rgba(222, 250, 241, .55); }
+}
+
+@keyframes bt_flotar {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-5%) rotate(1.5deg); }
+}
+
+@keyframes bt_latido {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes bt_flecha {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(9%); }
+}
+
+.banner_teens__ingles {
+  animation: bt_pulso 2.4s ease-in-out 2s infinite;
+}
+
+.banner_teens__edad span {
+  animation: bt_flotar 3.6s ease-in-out 2s infinite;
+}
+
+.banner_teens__boton.is_visible {
+  animation: bt_latido 2.5s ease-in-out 2.2s infinite;
+}
+
+.banner_teens__boton_flecha {
+  animation: bt_flecha 1.2s ease-in-out 2.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner_teens * {
+    animation: none !important;
+  }
+}
+
 /*# sourceMappingURL=cmln-style.css.map */

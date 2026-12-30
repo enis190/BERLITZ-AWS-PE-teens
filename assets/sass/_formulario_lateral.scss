@@ -1,0 +1,230 @@
+/* ----- Formulario lateral: columna fija a la derecha (desktop) -----
+   Mismo patron que PE-kids/grupales/privados, con el fondo original de esta landing */
+@media (min-width: 1200px) {
+  :root {
+    --form-lateral-w: 400px;
+  }
+
+  body {
+    padding-right: var(--form-lateral-w);
+  }
+
+  .seccion_formulario {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: var(--form-lateral-w);
+    height: 100vh;
+    padding: 20px 25px;
+    display: flex;
+    overflow-y: auto;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .seccion_formulario > .container-fluid {
+    margin: auto;
+  }
+
+  .seccion_formulario .container-fluid,
+  .seccion_formulario .container-lg {
+    padding-left: 0;
+    padding-right: 0;
+    max-width: none;
+  }
+
+  .seccion_formulario .row {
+    margin: 0;
+  }
+
+  .seccion_formulario .row > .col-md-5 {
+    display: none !important;
+  }
+
+  .seccion_formulario .contenedor_caja_form {
+    width: 100%;
+    padding: 0;
+  }
+
+  .seccion_formulario .caja {
+    width: 100%;
+    padding: 28px 25px;
+    border-radius: 36px;
+  }
+
+  .seccion_formulario .caja .txt {
+    display: block !important;
+  }
+
+  .seccion_formulario .caja .txt::before,
+  .seccion_formulario .caja .txt .completa_2 {
+    display: none;
+  }
+
+  .seccion_formulario .caja .txt p.completa {
+    margin-bottom: 8px;
+    font-family: 'IBMPlexSans-Regular';
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+
+  .seccion_formulario .caja .txt .tarjeta img {
+    width: 200px;
+    margin-left: -15px;
+  }
+
+  .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
+    width: 100% !important;
+    float: none !important;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input {
+    margin-right: 0 !important;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input input,
+  .seccion_formulario .c-hs-form .hs-form-field .input select,
+  .seccion_formulario .c-hs-form .hs-form-field .input textarea {
+    padding: 8px 15px;
+    border: 1px solid #D0D5DD;
+  }
+
+  .seccion_formulario .c-hs-form .hs_pe_tyc_1,
+  .seccion_formulario .c-hs-form .hs_pe_tyc_2 {
+    width: 100%;
+  }
+
+  .seccion_formulario .c-hs-form .hs-submit {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 15px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-submit .hs-button {
+    position: relative;
+    margin-top: 0;
+  }
+
+  /* El resto de la pagina se acomoda al ancho que queda */
+  .seccion_menu_desktop.menu_estatico {
+    width: auto;
+    right: var(--form-lateral-w);
+  }
+
+  .c-subir {
+    right: calc(var(--form-lateral-w) + 25px);
+  }
+
+  /* Solo llevaba al formulario, que aqui siempre esta a la vista */
+  .btn-fixed-call {
+    display: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --form-lateral-w: 470px;
+  }
+}
+
+/* Las secciones a escala (--u) usan el ancho que deja libre el formulario */
+@media (min-width: 1200px) {
+  .seccion_conversa,
+  .seccion_testimonio,
+  .seccion_curso {
+    --u: calc((100vw - var(--form-lateral-w)) / 871);
+  }
+}
+
+@media (min-width: 1890px) {
+  .seccion_conversa,
+  .seccion_testimonio,
+  .seccion_curso {
+    --u: 1.628px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .seccion_testimonio .texto p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .seccion_menu_desktop ul {
+    gap: 8px;
+  }
+
+  .seccion_menu_desktop ul li {
+    margin-right: 0;
+    white-space: nowrap;
+  }
+
+  .seccion_curso {
+    --u: 1.25px;
+    padding: 40px 20px;
+  }
+
+  .seccion_curso .contenido {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .seccion_curso .lado_info {
+    width: 100%;
+    margin-top: 30px;
+  }
+
+  .seccion_curso h2 {
+    font-size: 24px;
+    line-height: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+}
+
+/* Laptops con poca altura: formulario compacto para que se vea el boton */
+@media (min-width: 1200px) and (max-height: 820px) {
+  .seccion_formulario {
+    padding: 10px 25px;
+  }
+
+  .seccion_formulario .caja {
+    padding: 16px 22px;
+    border-radius: 28px;
+  }
+
+  .seccion_formulario .caja .txt p.completa {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+  }
+
+  .seccion_formulario .caja .txt .tarjeta img {
+    width: 150px;
+    margin-left: -11px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field {
+    margin-bottom: 4px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field label {
+    margin-bottom: 3px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input input,
+  .seccion_formulario .c-hs-form .hs-form-field .input select {
+    padding: 4px 12px;
+  }
+
+  .seccion_formulario .c-hs-form ul.inputs-list {
+    margin-bottom: 4px;
+  }
+
+  .seccion_formulario .c-hs-form .hs-submit {
+    padding-top: 4px;
+  }
+}

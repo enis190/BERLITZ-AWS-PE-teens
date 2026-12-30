@@ -32,7 +32,7 @@
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/revolution/navigation.min.css">
     <link rel="stylesheet" href="assets/css/revolution/settings.min.css">
-    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202613">
+    <link rel="stylesheet" href="assets/css/cmln-style.css?v=202615">
     <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.5.1/css/all.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -159,20 +159,58 @@
 
 
 
-    <!-- Banner Principal -->
-    <style>
-        @media (max-width: 768px) {
-            .banner_principal {
-                padding-top: 87px;
-            }
-        }
-    </style>
-    <div class="banner_principal">
-        <a href="javascript:click_section('seccion_formulario')">
-            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-desk-teens.png" alt="Kids & Teens - Curso de inglés para adolescentes de 13 a 16 años" class="d-none d-md-block">
-            <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/banner-mob-teens.png" alt="Kids & Teens - Curso de inglés para adolescentes de 13 a 16 años" class="d-block d-md-none">
-        </a>
-    </div>
+    <!-- Banner Principal maquetado (un solo HTML para desktop y mobile) -->
+    <section class="banner_teens">
+        <div class="banner_teens__lienzo">
+            <!-- Enlace que cubre todo el banner -->
+            <a class="banner_teens__enlace" href="javascript:click_section('seccion_formulario')"
+                aria-label="Ir al formulario"></a>
+
+            <!-- azul: pasa por delante de las personas en desktop | globo: en desktop ya viene en el fondo -->
+            <span class="banner_teens__azul"></span>
+            <svg class="banner_teens__globo" viewBox="0 0 140 120" aria-hidden="true">
+                <path d="M28 0H112A28 28 0 0 1 140 28V72A28 28 0 0 1 112 100H91L76 116Q70 122 64 116L49 100H28A28 28 0 0 1 0 72V28A28 28 0 0 1 28 0Z"
+                    fill="#9055FF" />
+            </svg>
+
+            <img class="banner_teens__berlitz reveal reveal_on_load reveal_up_1"
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logo-berlitz%20(1).png" alt="Berlitz">
+
+            <img class="banner_teens__kyt reveal reveal_on_load reveal_up_2"
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/logo-k&amp;t.png" alt="Kids &amp; Teens, curso de inglés 100% online">
+
+            <h1 class="banner_teens__slogan reveal reveal_on_load reveal_left_2">
+                <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Group%201875%20(1).png" alt="Find your Voice">
+            </h1>
+
+            <img class="banner_teens__personas reveal reveal_on_load reveal_down_1"
+                src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/Conversaci%C3%B3n-casual-en-las-escaleras-verdes%201.png" alt="Dos adolescentes conversando en unas escaleras">
+
+            <p class="banner_teens__texto reveal reveal_on_load reveal_left_4">
+                Dale a tu hijo <br><i>una voz propia</i> <br><b>en</b>
+                <span class="banner_teens__ingles">inglés.</span>
+                <span class="banner_teens__conel">con el</span>
+            </p>
+
+            <p class="banner_teens__metodo reveal reveal_on_load reveal_left_5">
+                <span><i>#método</i>Berlitz</span>
+            </p>
+            <p class="banner_teens__global reveal reveal_on_load reveal_left_6">
+                <span><i>#Global</i>Kids</span>
+            </p>
+
+            <p class="banner_teens__edad reveal reveal_on_load reveal_scale_3">
+                <span><b>14<small>-</small>17</b>años</span>
+            </p>
+
+            <!-- Boton: en desktop no hace falta, el formulario ya esta a la vista -->
+            <a class="banner_teens__boton reveal reveal_on_load reveal_scale_4"
+                href="javascript:click_section('seccion_formulario')" aria-label="¡Activa su inglés ahora!">
+                <span class="banner_teens__boton_txt"></span>
+                <span class="banner_teens__boton_flecha"></span>
+            </a>
+        </div>
+    </section>
     <!-- Banner Principal Fin -->
 
 
@@ -227,7 +265,7 @@
             <div class="container-lg">
                 <div class="row">
                     <div class="col-md-5 d-none d-sm-block">
-                        <article class="">
+                        <article class="reveal reveal_left_1">
                             <p class="completa">
                                 Regístrate para conocer la <span>Promo del Mes y aprovecha hasta 6 cuotas sin
                                     intereses.</span>
@@ -248,15 +286,15 @@
                     <div class="col-md-7 contenedor_caja_form">
 
 
-                        <div class="caja">
+                        <div class="caja reveal reveal_down_2">
                             <div class="txt d-block d-sm-none">
                                 <p class="completa">
                                     Regístrate para conocer la <span>Promo del Mes y aprovecha hasta 6 cuotas sin
-                                        intereses</span>
+                                        intereses.</span>
                                 </p>
 
                                 <div class="tarjeta">
-                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/berlitz-pe-grupales-tarjetas.png"
+                                    <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/BBVA-BCP.png"
                                         alt="">
                                 </div>
 
@@ -377,23 +415,23 @@
                 </svg>
                 <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-nube-amarillo.png"
                     alt="" class="nube_fondo">
-                <p class="intro">
+                <p class="intro reveal reveal_down_1">
                     Tu hijo adolescente ya no quiere repetir frases de un <br class="d-none d-md-inline">libro:
                     <span>quiere decir lo que piensa y siente.</span>
                 </p>
                 <h2 class="titular">
-                    <span>En Berlitz, <br class="d-md-none"><span class="marca">conversa</span></span>
-                    <span>y opina en inglés</span>
-                    <span>desde la primera <br class="d-md-none">clase,</span>
-                    <span class="entorno">en un entorno <br class="d-md-none">real</span>
-                    <span class="dinamico"><em>y</em> dinámico.</span>
+                    <span class="reveal reveal_left_1">En Berlitz, <br class="d-md-none"><span class="marca">conversa</span></span>
+                    <span class="reveal reveal_right_1">y opina en inglés</span>
+                    <span class="reveal reveal_left_2">desde la primera <br class="d-md-none">clase,</span>
+                    <span class="entorno reveal reveal_right_2">en un entorno <br class="d-md-none">real</span>
+                    <span class="dinamico reveal reveal_down_3"><em>y</em> dinámico.</span>
                 </h2>
                 <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-microf.png"
-                    alt="" class="icono_micro">
+                    alt="" class="icono_micro reveal reveal_scale_3">
                 <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/img-celu.png"
-                    alt="" class="icono_celular">
+                    alt="" class="icono_celular reveal reveal_scale_2">
             </div>
-            <p class="cierre">
+            <p class="cierre reveal reveal_right_1">
                 Así <span>gana confianza para expresarse sin filtros</span> y <span>encuentra
                     <br class="d-none d-md-inline">una voz propia</span> en un <span>nuevo idioma.</span>
             </p>
@@ -406,11 +444,11 @@
         <div class="panel">
             <div class="contenido">
                 <div class="texto">
-                    <h2>Te presentamos <br>a Salvador,</h2>
-                    <p>actual alumno Berlitz, y a su mamá Úrsula, quien le da las herramientas necesarias para
+                    <h2 class="reveal reveal_left_1">Te presentamos <br>a Salvador,</h2>
+                    <p class="reveal reveal_left_2">actual alumno Berlitz, y a su mamá Úrsula, quien le da las herramientas necesarias para
                         construir su futuro. <br>Escucha su testimonio. <span>¡Dale Play!</span></p>
                 </div>
-                <div class="yt-carousel" id="ytCarousel">
+                <div class="yt-carousel reveal reveal_right_1" id="ytCarousel">
                     <div class="yt-track">
                         <div class="yt-slide d-none d-sm-block" data-video-id="dT27Mfk6HXQ">
                             <button class="yt-poster" type="button" aria-label="Play video">
@@ -442,7 +480,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-12">
-                    <h2>
+                    <h2 class="reveal reveal_up_1">
                         ¿Cómo logramos que nuestros alumnos aprendan mientras se divierten?
                     </h2>
                 </div>
@@ -450,7 +488,7 @@
                     <div class="lista_items">
                         <div class="row">
                             <div class="col-12 col-md-4 px-0 px-md-3">
-                                <article>
+                                <article class="reveal reveal_down_1">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-13-18-item1.png"
                                         alt="" class="img-fluid d-none d-md-block">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_1_mobil.png"
@@ -458,7 +496,7 @@
                                 </article>
                             </div>
                             <div class="col-12 col-md-4 px-0 px-md-3">
-                                <article>
+                                <article class="reveal reveal_down_2">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-13-18-item2.png"
                                         alt="" class="img-fluid d-none d-md-block">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_2_mobil.png"
@@ -466,7 +504,7 @@
                                 </article>
                             </div>
                             <div class="col-12 col-md-4 px-0 px-md-3">
-                                <article>
+                                <article class="reveal reveal_down_3">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-logros-13-18-item3.png"
                                         alt="" class="img-fluid d-none d-md-block">
                                     <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_como_lo_logramos_3_mobil.png"
@@ -479,7 +517,7 @@
                 </div>
 
                 <div class="col-12">
-                    <h2>Avance real que se activa en cada clase.</h2>
+                    <h2 class="reveal reveal_down_1">Avance real que se activa en cada clase.</h2>
                 </div>
             </div>
         </div>
@@ -495,42 +533,42 @@
     <div class="seccion_curso" id="seccionCurso">
         <div class="contenido">
             <div class="lado_logo">
-                <img src="assets/img/kids-teens-logo-blanco.png" alt="Kids & Teens - Curso de inglés" class="logo">
+                <img src="assets/img/kids-teens-logo-blanco.png" alt="Kids & Teens - Curso de inglés" class="logo reveal reveal_scale_1">
                 <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_profesor_en_vivo.png"
-                    alt="100% Online con profesor en vivo" class="en_vivo">
+                    alt="100% Online con profesor en vivo" class="en_vivo reveal reveal_left_2">
                 <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kidsteens-curso-online-mob.png"
-                    alt="100% Online con profesor en vivo" class="en_vivo_mobile">
+                    alt="100% Online con profesor en vivo" class="en_vivo_mobile reveal reveal_left_1">
             </div>
             <div class="lado_info">
-                <h2>Un programa diseñado para ellos:</h2>
+                <h2 class="reveal reveal_up_1">Un programa diseñado para ellos:</h2>
                 <div class="tarjetas">
-                    <article>
+                    <article class="reveal reveal_left_1">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-seccion-curso-item-1.png"
                             alt="">
                         <p><span>Metodología inmersiva y participativa:</span> clases 100&nbsp;% en inglés en las que los
                             niños socializan con alumnos de su misma edad.</p>
                     </article>
-                    <article>
+                    <article class="reveal reveal_right_1">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-seccion-curso-item-2.png"
                             alt="">
                         <p><span>Herramientas didácticas y lúdicas:</span> mejoran la comprensión y retención del
                             contenido, asegurando un aprendizaje más robusto.</p>
                     </article>
-                    <article>
+                    <article class="reveal reveal_left_2">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-curso-item-3.png"
                             alt="">
                         <p><span>Profesor en vivo con fluidez nativa:</span> que expone al niño desde el primer día a
                             pronunciación, ritmo y entonación reales.</p>
                     </article>
-                    <article>
+                    <article class="reveal reveal_right_2">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids-curso-item-4.png"
                             alt="">
                         <p><span>Feedback personalizado</span> y motivador.</p>
                     </article>
                 </div>
                 <div class="cierre">
-                    <p>Más que un curso de inglés, una <span>habilidad</span> que crece con ellos.</p>
-                    <a href="javascript:click_section('seccion_formulario')" class="cta">
+                    <p class="reveal reveal_left_1">Más que un curso de inglés, una <span>habilidad</span> que crece con ellos.</p>
+                    <a href="javascript:click_section('seccion_formulario')" class="cta reveal reveal_scale_2">
                         <img src="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/cta.png"
                             alt="Regístralo hoy">
                     </a>
@@ -550,7 +588,7 @@
 
                     <div class="row">
                         <div class="col-sm-6 offset-sm-3 col-md-10 offset-md-2">
-                            <picture>
+                            <picture class="d-block reveal reveal_left_1">
 
                                 <source
                                     srcset="https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kids_pe_metodo.png"
@@ -563,11 +601,11 @@
                     </div>
                 </div>
                 <div class="col-md-7">
-                    <h3>
+                    <h3 class="reveal reveal_right_1">
                         El Método Berlitz®
                     </h3>
 
-                    <div class="txt_desktop d-none d-sm-block">
+                    <div class="txt_desktop reveal reveal_right_2 d-none d-sm-block">
                         <p>para niños y adolescentes les permite aprender inglés o cualquier otro idioma de forma
                             <strong>natural, activa y progresiva.</strong><br> Desde el primer día, los alumnos
                             escuchan, comprenden y usan el idioma objetivo en situaciones reales, siempre acompañados
@@ -580,7 +618,7 @@
 
                     </div>
 
-                    <div class="txt_mobile d-block d-sm-none">
+                    <div class="txt_mobile reveal reveal_right_2 d-block d-sm-none">
                         <p>para niños y adolescentes les permite aprender inglés o cualquier otro idioma de forma
                             <strong>natural, activa y progresiva.</strong><br> Desde el primer día, los alumnos
                             escuchan, comprenden y usan el idioma objetivo en situaciones reales, siempre acompañados
@@ -837,7 +875,7 @@
         <div class="container c-container">
             <div class="row">
                 <div class="col-md-10 offset-md-1">
-                    <div class="accordion" id="accordionExample1">
+                    <div class="accordion reveal reveal_down_1" id="accordionExample1">
 
                         <div class="accordion-item">
                             <p class="accordion-header">
@@ -896,13 +934,13 @@
     <!--footer -->
     <div class="container-fluid footer2">
         <div class="container text-center">
-            <p>Independently owned and operated</p>
+            <p class="reveal reveal_down_1">Independently owned and operated</p>
         </div>
     </div>
 
     <div class="container-fluid footer">
         <div class="container text-center">
-            <p>© <span id="anio-actual">2026</span> Berlitz Corporation</p>
+            <p class="reveal reveal_down_2">© <span id="anio-actual">2026</span> Berlitz Corporation</p>
         </div>
     </div>
     <!--end footer -->
@@ -1461,9 +1499,10 @@
     <!-- <script src="js/revolution/extensions/revolution.extension.video.min.js"></script> -->
     <!--custom functions and script-->
     <script src="assets/js/functions.js"></script>
-    <script src="assets/js/cmln.js?v=202601"></script>
+    <script src="assets/js/cmln.js?v=202614"></script>
 
     <script src="assets/js/carrousel.js"></script>
+    <script src="assets/js/animacion.js?v=202615"></script>
 
 
 

@@ -372,6 +372,12 @@ function click_formulario() {
 
 
 function click_section(v_section) {
+    // Con el formulario fijo al costado no hay que hacer scroll: se enfoca el primer campo
+    if (v_section === 'seccion_formulario' && $('.seccion_formulario').css('position') === 'fixed') {
+        $('.seccion_formulario').find('input:visible, select:visible').first().focus();
+        return;
+    }
+
     $('html, body').scrollTop($("."+v_section).offset().top - 70);
     $("#btn-menu-xs-cerrar").click();
 }

@@ -1,0 +1,74 @@
+/* ===== Animaciones de entrada (mismas clases que grupales/privados) =====
+   assets/js/animacion.js agrega .is_visible */
+.reveal {
+  opacity: 0;
+  transition: opacity .6s ease, transform .6s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is_visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal_up_1 { transform: translate3d(0, -120px, 0); transition-delay: 0s; }
+.reveal_up_2 { transform: translate3d(0, -120px, 0); transition-delay: 0.3s; }
+.reveal_up_3 { transform: translate3d(0, -120px, 0); transition-delay: 0.6s; }
+.reveal_up_4 { transform: translate3d(0, -120px, 0); transition-delay: 0.9s; }
+.reveal_up_5 { transform: translate3d(0, -120px, 0); transition-delay: 1.2s; }
+.reveal_up_6 { transform: translate3d(0, -120px, 0); transition-delay: 1.5s; }
+.reveal_down_1 { transform: translate3d(0, 120px, 0); transition-delay: 0s; }
+.reveal_down_2 { transform: translate3d(0, 120px, 0); transition-delay: 0.3s; }
+.reveal_down_3 { transform: translate3d(0, 120px, 0); transition-delay: 0.6s; }
+.reveal_down_4 { transform: translate3d(0, 120px, 0); transition-delay: 0.9s; }
+.reveal_down_5 { transform: translate3d(0, 120px, 0); transition-delay: 1.2s; }
+.reveal_down_6 { transform: translate3d(0, 120px, 0); transition-delay: 1.5s; }
+.reveal_left_1 { transform: translate3d(-120px, 0, 0); transition-delay: 0s; }
+.reveal_left_2 { transform: translate3d(-120px, 0, 0); transition-delay: 0.3s; }
+.reveal_left_3 { transform: translate3d(-120px, 0, 0); transition-delay: 0.6s; }
+.reveal_left_4 { transform: translate3d(-120px, 0, 0); transition-delay: 0.9s; }
+.reveal_left_5 { transform: translate3d(-120px, 0, 0); transition-delay: 1.2s; }
+.reveal_left_6 { transform: translate3d(-120px, 0, 0); transition-delay: 1.5s; }
+.reveal_right_1 { transform: translate3d(120px, 0, 0); transition-delay: 0s; }
+.reveal_right_2 { transform: translate3d(120px, 0, 0); transition-delay: 0.3s; }
+.reveal_right_3 { transform: translate3d(120px, 0, 0); transition-delay: 0.6s; }
+.reveal_right_4 { transform: translate3d(120px, 0, 0); transition-delay: 0.9s; }
+.reveal_right_5 { transform: translate3d(120px, 0, 0); transition-delay: 1.2s; }
+.reveal_right_6 { transform: translate3d(120px, 0, 0); transition-delay: 1.5s; }
+.reveal_scale_1 { transform: scale(.1); transition-delay: 0s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+.reveal_scale_2 { transform: scale(.1); transition-delay: .5s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+.reveal_scale_3 { transform: scale(.1); transition-delay: 1s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+.reveal_scale_4 { transform: scale(.1); transition-delay: 1.3s; transition-timing-function: ease, cubic-bezier(.2, .9, .2, 1.2); }
+
+/* El reveal lateral no debe crear scroll horizontal */
+.seccion_formulario,
+.seccion_testimonio,
+.seccion_como_logramos,
+.seccion_curso,
+.seccion_metodo,
+.tyc,
+.footer,
+.footer2 {
+  overflow-x: clip;
+}
+
+/* Linea inclinada: conserva su giro durante y despues de la entrada */
+.seccion_conversa .titular .entorno.reveal {
+  transform: translate3d(120px, 0, 0) rotate(-3.5deg);
+}
+
+.seccion_conversa .titular .entorno.reveal.is_visible {
+  transform: rotate(-3.5deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .seccion_conversa .titular .entorno.reveal {
+    transform: rotate(-3.5deg);
+  }
+}
