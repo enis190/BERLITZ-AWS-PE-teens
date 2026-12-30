@@ -5,6 +5,7 @@ var tel = '955099599';
 $(document).ready(function () {
     $(".jm-loadingpage").fadeOut("slow");
     menuEstatico();
+    botonSubir();
 });
 
 /**HEADER */
@@ -372,9 +373,17 @@ function click_formulario() {
 
 
 function click_section(v_section) {
-    // Con el formulario fijo al costado no hay que hacer scroll: se enfoca el primer campo
-    if (v_section === 'seccion_formulario' && $('.seccion_formulario').css('position') === 'fixed') {
-        $('.seccion_formulario').find('input:visible, select:visible').first().focus();
+    // Tablet y escritorio: el formulario es una columna que acompana el scroll.
+    // Si no esta a la vista se baja hasta el; despues se enfoca el primer campo
+    var $destino = $("." + v_section);
+    if (v_section === 'seccion_formulario' && $destino.css('position') === 'sticky') {
+        var caja = $destino[0].getBoundingClientRect();
+        if (caja.top > 100 || caja.bottom < window.innerHeight * 0.8) {
+            $('html, body').scrollTop($('.layout_form').offset().top - (parseInt($destino.css('top'), 10) || 0));
+        }
+        var campo = $destino.find('input:visible, select:visible')[0];
+        if (campo) campo.focus({ preventScroll: true });
+        $("#btn-menu-xs-cerrar").click();
         return;
     }
 
@@ -399,4 +408,22 @@ function menuEstatico(){
     });
 }
 
+// Boton de subir: oculto mientras se ve el banner; al lado del formulario
+// durante el contenido y en el borde derecho cuando el formulario ya termino
+function botonSubir() {
+    const boton = document.querySelector(".c-subir");
+    const banner = document.querySelector(".banner_teens");
+    const form = document.querySelector(".seccion_formulario");
+    if (!boton || !banner || !form) return;
 
+    function actualizar() {
+        const altoBoton = 140; // separacion inferior + alto del boton
+        boton.classList.toggle("active", banner.getBoundingClientRect().bottom <= 0);
+        boton.classList.toggle("al_borde", form.getBoundingClientRect().bottom <= window.innerHeight - altoBoton);
+    }
+
+    window.addEventListener("scroll", actualizar, { passive: true });
+    window.addEventListener("resize", actualizar);
+    window.addEventListener("load", actualizar);
+    actualizar();
+}

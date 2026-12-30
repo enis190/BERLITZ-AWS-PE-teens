@@ -1,6 +1,6 @@
 /* Seccion "En Berlitz, conversa": todas las medidas escalan con --u (ancho de diseno: 860) */
 .seccion_conversa {
-  --u: calc(100vw / 860);
+  --u: calc(100cqw / 860);
   background-color: #B0F2DF;
   overflow: hidden;
   color: #00287A;
@@ -115,15 +115,26 @@
   line-height: calc(19 * var(--u));
 }
 
-@media (min-width: 1400px) {
+/* Cortes de linea propios de cada version */
+.seccion_conversa .solo_mob {
+  display: none;
+}
+
+@container main (min-width: 1400px) {
   .seccion_conversa {
     --u: 1.628px;
   }
 }
 
-@media (max-width: 767px) {
+@container main (max-width: 640px) {
   .seccion_conversa {
-    --u: calc(100vw / 390);
+    --u: calc(100cqw / 390);
+  }
+  .seccion_conversa .solo_dsk {
+    display: none;
+  }
+  .seccion_conversa .solo_mob {
+    display: inline;
   }
   .seccion_conversa .lienzo {
     width: 100%;

@@ -232,13 +232,6 @@
   background-position: right center;
 }
 
-/* Con el formulario al costado el boton sobra */
-@media (min-width: 1200px) {
-  .banner_teens__boton {
-    display: none;
-  }
-}
-
 @media (max-width: 768px) {
   /* Espacio de la barra azul con el logo y el menu */
   .banner_teens {

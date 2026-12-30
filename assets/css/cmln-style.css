@@ -1708,7 +1708,7 @@ p {
 
 /* Medidas a escala con --u (ancho de diseno: 871), igual que .seccion_conversa */
 .seccion_testimonio {
-  --u: calc(100vw / 871);
+  --u: calc(100cqw / 871);
   background-color: #3CDFAE;
 }
 .seccion_testimonio .panel {
@@ -1779,20 +1779,20 @@ p {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 28'%3E%3Cpath d='M4 4L22 14L4 24Z' fill='%23FBD807' stroke='%23FBD807' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-@media (min-width: 1400px) {
+@container main (min-width: 1418px) {
   .seccion_testimonio {
     --u: 1.628px;
   }
 }
 
-@media (min-width: 768px) and (max-width: 1099px) {
+@container main (min-width: 768px) and (max-width: 1099px) {
   .seccion_testimonio .texto p {
     font-size: 14px;
     line-height: 18px;
   }
 }
 
-@media (max-width: 767px) {
+@container main (max-width: 767px) {
   .seccion_testimonio {
     --u: 1px;
   }
@@ -2300,7 +2300,7 @@ p {
     letter-spacing: -0.5px; } }
 /* Medidas a escala con --u (ancho de diseno: 862), igual que .seccion_conversa */
 .seccion_curso {
-  --u: calc(100vw / 862);
+  --u: calc(100cqw / 862);
   background-color: #8E55FC;
   padding: calc(34 * var(--u)) 0 calc(31 * var(--u));
   color: #ffffff;
@@ -2400,13 +2400,13 @@ p {
   width: 100%;
 }
 
-@media (min-width: 1400px) {
+@container main (min-width: 1404px) {
   .seccion_curso {
     --u: 1.628px;
   }
 }
 
-@media (max-width: 991px) {
+@container main (max-width: 991px) {
   .seccion_curso {
     --u: 1.25px;
     padding: 40px 20px;
@@ -2430,7 +2430,7 @@ p {
 }
 
 /* En movil el logo ya viene dentro de la imagen de cabecera */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .seccion_curso {
     background: #743CFF url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kidsteens-13-16-curso-bg-mob.png") center top / 100% auto no-repeat;
     padding-top: 60vw;
@@ -2451,7 +2451,7 @@ p {
   }
 }
 
-@media (max-width: 620px) {
+@container main (max-width: 620px) {
   .seccion_curso .tarjetas {
     grid-template-columns: 1fr;
   }
@@ -3581,7 +3581,7 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
 
 /* Seccion "En Berlitz, conversa": todas las medidas escalan con --u (ancho de diseno: 860) */
 .seccion_conversa {
-  --u: calc(100vw / 860);
+  --u: calc(100cqw / 860);
   background-color: #B0F2DF;
   overflow: hidden;
   color: #00287A;
@@ -3696,15 +3696,26 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
   line-height: calc(19 * var(--u));
 }
 
-@media (min-width: 1400px) {
+/* Cortes de linea propios de cada version */
+.seccion_conversa .solo_mob {
+  display: none;
+}
+
+@container main (min-width: 1400px) {
   .seccion_conversa {
     --u: 1.628px;
   }
 }
 
-@media (max-width: 767px) {
+@container main (max-width: 640px) {
   .seccion_conversa {
-    --u: calc(100vw / 390);
+    --u: calc(100cqw / 390);
+  }
+  .seccion_conversa .solo_dsk {
+    display: none;
+  }
+  .seccion_conversa .solo_mob {
+    display: inline;
   }
   .seccion_conversa .lienzo {
     width: 100%;
@@ -3768,39 +3779,64 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
   }
 }
 
-/* ----- Formulario lateral: columna fija a la derecha (desktop) -----
-   Mismo patron que PE-kids/grupales/privados, con el fondo original de esta landing */
-@media (min-width: 1200px) {
+/* ----- Formulario lateral (tablet y escritorio) -----
+   Replica de PE-kids/grupales: columna blanca a la derecha que empieza debajo del
+   menu, acompana el scroll y termina antes de Terminos y condiciones.
+   En mobile (menos de 768px) el formulario queda en su lugar de siempre.
+   Las secciones se adaptan con @container al ancho de .layout_form__main */
+.layout_form__main {
+  container: main / inline-size;
+}
+
+@media (min-width: 768px) {
   :root {
-    --form-lateral-w: 400px;
+    --form-lateral-w: 300px;
+    --menu-fijo-h: 0px;
   }
 
-  body {
-    padding-right: var(--form-lateral-w);
+  .layout_form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--form-lateral-w);
+    grid-template-rows: auto 1fr;
+    background-color: #ffffff;
+  }
+
+  .layout_form__main {
+    grid-column: 1;
+    min-width: 0;
   }
 
   .seccion_formulario {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: var(--form-lateral-w);
-    height: 100vh;
-    padding: 20px 25px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+    position: sticky;
+    top: var(--menu-fijo-h);
     display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: calc(100vh - var(--menu-fijo-h));
+    padding: clamp(12px, 3vh, 40px) 20px;
     overflow-y: auto;
-    background-size: cover;
-    background-position: center;
+    scrollbar-width: none;
+    background: #ffffff none !important;
   }
 
-  .seccion_formulario > .container-fluid {
-    margin: auto;
+  .seccion_formulario::-webkit-scrollbar {
+    display: none;
   }
 
   .seccion_formulario .container-fluid,
   .seccion_formulario .container-lg {
+    width: 100%;
+    max-width: none;
     padding-left: 0;
     padding-right: 0;
-    max-width: none;
+  }
+
+  .seccion_formulario > .container-fluid {
+    margin-top: auto;
+    margin-bottom: auto;
   }
 
   .seccion_formulario .row {
@@ -3818,12 +3854,14 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
 
   .seccion_formulario .caja {
     width: 100%;
-    padding: 28px 25px;
-    border-radius: 36px;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
   }
 
   .seccion_formulario .caja .txt {
     display: block !important;
+    max-width: none;
   }
 
   .seccion_formulario .caja .txt::before,
@@ -3831,16 +3869,21 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
     display: none;
   }
 
-  .seccion_formulario .caja .txt p.completa {
-    margin-bottom: 8px;
+  .seccion_formulario .caja .txt p.completa:not(.completa_2) {
+    margin-bottom: clamp(4px, 1.2vh, 18px);
     font-family: 'IBMPlexSans-Regular';
-    font-size: 1.35rem;
-    line-height: 1.25;
+    font-size: clamp(1.05rem, 2.5vh, 1.5rem);
+    line-height: 1.2;
+  }
+
+  .seccion_formulario .caja .txt .tarjeta {
+    margin-bottom: clamp(8px, 1.8vh, 22px);
+    border-bottom: 1px solid rgba(0, 40, 122, .15);
   }
 
   .seccion_formulario .caja .txt .tarjeta img {
-    width: 200px;
-    margin-left: -15px;
+    width: clamp(130px, 19vh, 190px);
+    margin-left: -12px;
   }
 
   .seccion_formulario .c-hs-form .form-columns-2 .hs-form-field {
@@ -3848,15 +3891,49 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
     float: none !important;
   }
 
+  .seccion_formulario .c-hs-form .hs-form-field {
+    margin-bottom: clamp(5px, 1.4vh, 20px);
+  }
+
   .seccion_formulario .c-hs-form .hs-form-field .input {
     margin-right: 0 !important;
   }
 
-  .seccion_formulario .c-hs-form .hs-form-field .input input,
+  .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field > label,
+  .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field > label,
+  .seccion_formulario .c-hs-form .hs-fieldtype-intl-phone.hs-form-field > label,
+  .seccion_formulario .c-hs-form .hs-fieldtype-select.hs-form-field > label {
+    display: block;
+    margin: 0 0 4px;
+    font-family: 'IBMPlexSans-SemiBold';
+    font-size: 14px;
+    line-height: 1.2;
+    color: #00287A;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input input:not([type="checkbox"]),
   .seccion_formulario .c-hs-form .hs-form-field .input select,
   .seccion_formulario .c-hs-form .hs-form-field .input textarea {
-    padding: 8px 15px;
-    border: 1px solid #D0D5DD;
+    padding: clamp(4px, 1vh, 12px) 12px;
+    border: 1px solid rgba(0, 40, 122, .2);
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: clamp(14px, 1.8vh, 17px);
+    line-height: 1.25;
+    color: #00287A;
+    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+  }
+
+  .seccion_formulario .c-hs-form .hs-form-field .input input:not([type="checkbox"]):focus,
+  .seccion_formulario .c-hs-form .hs-form-field .input select:focus,
+  .seccion_formulario .c-hs-form .hs-form-field .input textarea:focus {
+    border-color: #004FEF;
+    box-shadow: 0 0 0 3px rgba(0, 79, 239, .12);
+    outline: 0;
+  }
+
+  .seccion_formulario .c-hs-form ul.inputs-list {
+    margin-bottom: clamp(2px, 1vh, 12px);
   }
 
   .seccion_formulario .c-hs-form .hs_pe_tyc_1,
@@ -3867,27 +3944,73 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
   .seccion_formulario .c-hs-form .hs-submit {
     width: 100%;
     margin-left: 0;
-    padding-top: 15px;
+    padding-top: clamp(2px, 1vh, 14px);
   }
 
   .seccion_formulario .c-hs-form .hs-submit .hs-button {
     position: relative;
     margin-top: 0;
-  }
-
-  /* El resto de la pagina se acomoda al ancho que queda */
-  .seccion_menu_desktop.menu_estatico {
-    width: auto;
-    right: var(--form-lateral-w);
+    padding-top: clamp(8px, 1.4vh, 15px);
+    padding-bottom: clamp(8px, 1.4vh, 15px);
+    border-radius: 50px;
+    font-size: 16px;
+    box-shadow: none;
   }
 
   .c-subir {
     right: calc(var(--form-lateral-w) + 25px);
   }
 
-  /* Solo llevaba al formulario, que aqui siempre esta a la vista */
+  /* Al terminar el formulario (Terminos y pie) pasa al borde derecho */
+  .c-subir.al_borde {
+    right: 25px;
+  }
+
+  /* Solo llevaba al formulario, que aqui ya acompana el scroll */
   .btn-fixed-call {
     display: none;
+  }
+
+  /* Columnas de Bootstrap: dependen de la pantalla, aqui se apilan segun el
+     espacio que deja el formulario */
+  @container main (max-width: 767px) {
+    .seccion_como_logramos .lista_items .row > [class*="col-"] {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  @container main (max-width: 640px) {
+    .metodo > .row > [class*="col-"] {
+      flex: 0 0 100%;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .metodo picture {
+      max-width: 360px;
+      margin: 0 auto 25px;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --form-lateral-w: 340px;
+    --menu-fijo-h: 70px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --form-lateral-w: 400px;
+  }
+
+  .seccion_formulario {
+    padding-left: 30px;
+    padding-right: 30px;
   }
 }
 
@@ -3897,105 +4020,42 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
   }
 }
 
-/* Las secciones a escala (--u) usan el ancho que deja libre el formulario */
-@media (min-width: 1200px) {
-  .seccion_conversa,
-  .seccion_testimonio,
-  .seccion_curso {
-    --u: calc((100vw - var(--form-lateral-w)) / 871);
-  }
+/* Sticky en vez de fixed: el menu se queda arriba sin que el contenido salte */
+.seccion_menu_desktop,
+.seccion_menu_desktop.menu_estatico {
+  position: sticky;
+  top: 0;
 }
 
-@media (min-width: 1890px) {
-  .seccion_conversa,
-  .seccion_testimonio,
-  .seccion_curso {
-    --u: 1.628px;
-  }
-}
-
-@media (min-width: 1200px) and (max-width: 1499px) {
-  .seccion_testimonio .texto p {
-    font-size: 14px;
-    line-height: 18px;
-  }
-}
-
-@media (min-width: 1200px) and (max-width: 1399px) {
-  .seccion_menu_desktop ul {
-    gap: 8px;
-  }
-
-  .seccion_menu_desktop ul li {
-    margin-right: 0;
-    white-space: nowrap;
-  }
-
-  .seccion_curso {
-    --u: 1.25px;
-    padding: 40px 20px;
-  }
-
-  .seccion_curso .contenido {
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 700px;
-  }
-
-  .seccion_curso .lado_info {
-    width: 100%;
-    margin-top: 30px;
-  }
-
-  .seccion_curso h2 {
-    font-size: 24px;
-    line-height: 28px;
-    margin-bottom: 20px;
-    text-align: center;
-  }
-}
-
-/* Laptops con poca altura: formulario compacto para que se vea el boton */
-@media (min-width: 1200px) and (max-height: 820px) {
+/* Laptops de poca altura: se compacta para que Enviar quede a la vista */
+@media (min-width: 768px) and (max-height: 720px) {
   .seccion_formulario {
-    padding: 10px 25px;
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 
-  .seccion_formulario .caja {
-    padding: 16px 22px;
-    border-radius: 28px;
-  }
-
-  .seccion_formulario .caja .txt p.completa {
-    margin-bottom: 0;
-    font-size: 1.1rem;
+  .seccion_formulario .caja .txt .tarjeta {
+    margin-bottom: 6px;
   }
 
   .seccion_formulario .caja .txt .tarjeta img {
-    width: 150px;
-    margin-left: -11px;
+    width: 105px;
   }
 
   .seccion_formulario .c-hs-form .hs-form-field {
     margin-bottom: 4px;
   }
 
-  .seccion_formulario .c-hs-form .hs-form-field label {
-    margin-bottom: 3px;
-  }
-
-  .seccion_formulario .c-hs-form .hs-form-field .input input,
-  .seccion_formulario .c-hs-form .hs-form-field .input select {
-    padding: 4px 12px;
+  .seccion_formulario .c-hs-form .hs-fieldtype-text.hs-form-field > label,
+  .seccion_formulario .c-hs-form .hs-fieldtype-phonenumber.hs-form-field > label,
+  .seccion_formulario .c-hs-form .hs-fieldtype-intl-phone.hs-form-field > label,
+  .seccion_formulario .c-hs-form .hs-fieldtype-select.hs-form-field > label {
+    margin-bottom: 2px;
+    font-size: 13px;
   }
 
   .seccion_formulario .c-hs-form ul.inputs-list {
-    margin-bottom: 4px;
-  }
-
-  .seccion_formulario .c-hs-form .hs-submit {
-    padding-top: 4px;
+    margin-bottom: 0;
   }
 }
 
@@ -4306,13 +4366,6 @@ form #form___telefono___prefijo1-3dea179a-7681-484f-b602-b05804566e69_5325 {
   width: 17.8%;
   background-size: 561.8% 100%;
   background-position: right center;
-}
-
-/* Con el formulario al costado el boton sobra */
-@media (min-width: 1200px) {
-  .banner_teens__boton {
-    display: none;
-  }
 }
 
 @media (max-width: 768px) {

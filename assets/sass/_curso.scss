@@ -1,6 +1,6 @@
 /* Medidas a escala con --u (ancho de diseno: 862), igual que .seccion_conversa */
 .seccion_curso {
-  --u: calc(100vw / 862);
+  --u: calc(100cqw / 862);
   background-color: #8E55FC;
   padding: calc(34 * var(--u)) 0 calc(31 * var(--u));
   color: #ffffff;
@@ -100,13 +100,13 @@
   width: 100%;
 }
 
-@media (min-width: 1400px) {
+@container main (min-width: 1404px) {
   .seccion_curso {
     --u: 1.628px;
   }
 }
 
-@media (max-width: 991px) {
+@container main (max-width: 991px) {
   .seccion_curso {
     --u: 1.25px;
     padding: 40px 20px;
@@ -130,7 +130,7 @@
 }
 
 /* En movil el logo ya viene dentro de la imagen de cabecera */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .seccion_curso {
     background: #743CFF url("https://9068661.fs1.hubspotusercontent-na1.net/hubfs/9068661/assets/img/kidsteens-13-16-curso-bg-mob.png") center top / 100% auto no-repeat;
     padding-top: 60vw;
@@ -151,7 +151,7 @@
   }
 }
 
-@media (max-width: 620px) {
+@container main (max-width: 620px) {
   .seccion_curso .tarjetas {
     grid-template-columns: 1fr;
   }
